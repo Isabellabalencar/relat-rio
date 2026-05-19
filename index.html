@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório Operacional | Setor Criativo 4Improvements</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #253858;
+      --primary-soft: #e8eefc;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --yellow: #ca8a04;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #172033 0%, #253858 55%, #3b82f6 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #e5edff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      max-width: 980px;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      color: #dbeafe;
+      font-size: 17px;
+      max-width: 980px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 24px 0 28px;
+    }
+
+    .control-card, .card, .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .control-card {
+      padding: 18px;
+    }
+
+    .control-card label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .grid-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .kpi-note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 920px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge.green { background: #dcfce7; color: #166534; }
+    .badge.yellow { background: #fef3c7; color: #92400e; }
+    .badge.red { background: #fee2e2; color: #991b1b; }
+    .badge.blue { background: #dbeafe; color: #1e40af; }
+    .badge.purple { background: #ede9fe; color: #5b21b6; }
+    .badge.gray { background: #f3f4f6; color: #374151; }
+
+    .summary-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .callout {
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+    }
+
+    .callout strong {
+      color: var(--primary);
+    }
+
+    .callout.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .callout.success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .callout.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .bars {
+      display: grid;
+      gap: 16px;
+    }
+
+    .person-row {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .person-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .person-name {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .bar-bg {
+      height: 14px;
+      background: #eef2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.yellow { background: var(--yellow); }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.purple { background: var(--purple); }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f6fb;
+      color: var(--primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 19px;
+      color: var(--text);
+    }
+
+    .list li {
+      margin-bottom: 8px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .toolbar, .grid-kpis, .summary-box, .two-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .toolbar { display: none; }
+      .card, .section, .hero, .control-card { box-shadow: none; }
+      .section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-label">4Improvements · Relatório Operacional</div>
+      <h1>Métricas de capacidade do setor criativo</h1>
+      <p class="subtitle">
+        Análise da carga mensal de produção criativa, considerando uma jornada de 8 horas por dia, distribuição atual de clientes entre Iris e Lucas, produção de publicações, criativos de anúncios, cronogramas, scripts de PAVs, edição de vídeos atribuída ao André, landing pages, reuniões estratégicas e acompanhamento diário dos grupos dos clientes.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>1. Carteira completa de clientes por responsável</h2>
+          <p class="section-desc">Visão inicial com todos os clientes atribuídos ao criativo, separados entre clientes de redes sociais e outros clientes. Apenas os clientes de redes sociais entram nas métricas de publicações, cronogramas, reunião estratégica e acompanhamento diário.</p>
+        </div>
+        <span class="badge blue">32 clientes mapeados</span>
+      </div>
+
+      <div class="two-cols">
+        <div class="callout">
+          <h3>Iris · 16 clientes</h3>
+          <p class="small"><strong>Clientes de redes sociais · 8</strong></p>
+          <ul class="list">
+            <li>Próprio T</li>
+            <li>Grupo JH Neves</li>
+            <li>AP Imobiliária</li>
+            <li>João Dias</li>
+            <li>Dental Fixe</li>
+            <li>Grupo G4 Remax</li>
+            <li>Hugo Silva</li>
+            <li>CSA</li>
+          </ul>
+          <p class="small" style="margin-top: 16px;"><strong>Outros clientes · 8</strong></p>
+          <ul class="list">
+            <li>4Improvements</li>
+            <li>Clínica Central</li>
+            <li>Viver nas Ondas</li>
+            <li>Urban Dinossaur</li>
+            <li>New Broker Master</li>
+            <li>Naiany e Rui</li>
+            <li>C21 Casabela</li>
+            <li>Anna</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h3>Lucas · 16 clientes</h3>
+          <p class="small"><strong>Clientes de redes sociais · 5</strong></p>
+          <ul class="list">
+            <li>Pedro Neto</li>
+            <li>Pratic Pool</li>
+            <li>ERA Benfica</li>
+            <li>André Rosa / André Rosa marca pessoal</li>
+            <li>Adilson Reis</li>
+          </ul>
+          <p class="small" style="margin-top: 16px;"><strong>Outros clientes · 11</strong></p>
+          <ul class="list">
+            <li>SA Team</li>
+            <li>HM Team</li>
+            <li>Vitor Pereira</li>
+            <li>Pedro Bernardes</li>
+            <li>DS Private</li>
+            <li>Jorge Pimentel</li>
+            <li>Helena e João</li>
+            <li>Hallstar</li>
+            <li>Gonçalo Vieira</li>
+            <li>Equipa Soares</li>
+            <li>C21 Cardeira e Costa</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Controles do relatório">
+      <div class="control-card">
+        <label for="scenario">Publicações por cliente/mês</label>
+        <select id="scenario">
+          <option value="minimo">13 publicações por cliente</option>
+          <option value="medio">14 publicações por cliente</option>
+          <option value="maximo">15 publicações por cliente</option>
+        </select>
+      </div>
+      <div class="control-card">
+        <label for="workdays">Dias úteis no mês</label>
+        <input id="workdays" type="number" value="22" min="18" max="24" />
+      </div>
+      <div class="control-card">
+        <label for="scheduleMinutes">Agendamento por post (min)</label>
+        <input id="scheduleMinutes" type="number" value="5" min="0" max="60" />
+      </div>
+      <div class="control-card">
+        <label for="meetingMinutes">Reunião estratégica por cliente (min)</label>
+        <input id="meetingMinutes" type="number" value="60" min="0" max="240" />
+      </div>
+      <div class="control-card">
+        <label for="followMinutes">Acompanhamento diário por cliente (min/dia)</label>
+        <input id="followMinutes" type="number" value="20" min="0" max="180" />
+      </div>
+      <div class="control-card">
+        <label for="adsPerClientWeek">Criativos de anúncios por cliente/semana</label>
+        <select id="adsPerClientWeek">
+          <option value="25">25 criativos por cliente/semana</option>
+          <option value="30">30 criativos por cliente/semana</option>
+        </select>
+      </div>
+      <div class="control-card">
+        <label for="weeksPerMonth">Semanas consideradas no mês</label>
+        <input id="weeksPerMonth" type="number" value="4" min="1" max="5" />
+      </div>
+      <div class="control-card">
+        <label for="landingQty">Landing pages/mês para Lucas</label>
+        <input id="landingQty" type="number" value="1" min="0" max="50" />
+      </div>
+    </section>
+
+    <section class="grid-kpis">
+      <article class="card">
+        <div class="kpi-title">Capacidade total da equipa</div>
+        <div class="kpi-value" id="teamCapacity">352h</div>
+        <div class="kpi-note">Iris + Lucas + André em jornada de 8h/dia</div>
+      </article>
+      <article class="card">
+        <div class="kpi-title">Demanda mensal estimada</div>
+        <div class="kpi-value" id="teamDemand">—</div>
+        <div class="kpi-note">Inclui todas as atividades mapeadas</div>
+      </article>
+      <article class="card">
+        <div class="kpi-title">Uso da capacidade</div>
+        <div class="kpi-value" id="teamUtilization">—</div>
+        <div class="kpi-note">Percentual sobre a capacidade mensal</div>
+      </article>
+      <article class="card">
+        <div class="kpi-title">Status operacional</div>
+        <div class="kpi-value" id="teamStatusText">—</div>
+        <div class="kpi-note" id="teamStatusNote">—</div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>2. Conclusão executiva</h2>
+          <p class="section-desc">Resumo direto sobre a capacidade do setor criativo frente à carteira atual de clientes.</p>
+        </div>
+        <span class="badge blue">Análise de capacidade</span>
+      </div>
+
+      <div class="summary-box">
+        <div class="callout" id="executiveCallout">
+          —
+        </div>
+        <div class="callout warning">
+          <strong>Premissa de volume:</strong><br />
+          O relatório considera a carteira atual distribuída entre Iris e Lucas. Para redes sociais, cada cliente possui de 13 a 15 publicações por mês, além de agendamento, reunião estratégica e acompanhamento diário. A edição dos vídeos/PAVs permanece atribuída ao André.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>3. Ocupação por pessoa</h2>
+          <p class="section-desc">Comparação entre carga mensal estimada e capacidade de 8 horas por dia.</p>
+        </div>
+        <span class="badge gray">8h por dia</span>
+      </div>
+      <div class="bars" id="personBars"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>4. Sugestão de carteira saudável por membro</h2>
+          <p class="section-desc">Estimativa de quantidade saudável de clientes por pessoa, considerando uma jornada de 8h por dia e uma margem operacional para ajustes, revisões, reuniões, aprovações e demandas pontuais.</p>
+        </div>
+        <span class="badge green">Sugestão</span>
+      </div>
+
+      <div class="summary-box">
+        <div class="callout success">
+          <h3>Referência saudável sugerida</h3>
+          <ul class="list">
+            <li><strong>Cliente apenas de redes sociais:</strong> cerca de 3 a 4 clientes por membro.</li>
+            <li><strong>Cliente com redes sociais + acompanhamento diário:</strong> cerca de 3 clientes por membro.</li>
+            <li><strong>Cliente com anúncios intensivos:</strong> cerca de 1 cliente por membro, considerando 25 a 30 criativos por semana e 1h por criativo.</li>
+            <li><strong>Cliente com PAVs recorrentes:</strong> deve ser analisado separadamente, pois adiciona carga para roteiro/script e edição de vídeo.</li>
+          </ul>
+        </div>
+        <div class="callout warning">
+          <h3>Leitura operacional</h3>
+          <p>
+            Pela carga informada, a carteira saudável não deve ser definida apenas pela quantidade de clientes, mas sim pelo tipo de entrega contratada. Um cliente com 25 a 30 criativos de anúncios por semana consome muito mais capacidade do que um cliente apenas de redes sociais.
+          </p>
+          <p>
+            Como regra de gestão, o ideal é manter cada membro entre <strong>70% e 80% de ocupação</strong>, deixando pelo menos 20% a 30% da agenda livre para alterações, retrabalhos, aprovações, reuniões e urgências.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout danger" style="margin-top: 18px;">
+        <h3>Avaliação sobre manter 10 clientes por membro</h3>
+        <p>
+          Mesmo com a contratação de um terceiro integrante criativo, <strong>10 clientes por membro ainda não é uma carteira saudável no modelo atual</strong>, caso esses clientes mantenham o mesmo volume de entregas informado. Um membro possui cerca de 176h disponíveis por mês, considerando 22 dias úteis e 8h por dia. Para uma operação segura, o ideal é utilizar apenas 70% a 80% dessa capacidade, ou seja, aproximadamente 123h a 141h produtivas por mês.
+        </p>
+        <p>
+          Apenas um cliente de redes sociais já consome aproximadamente 31h a 34h por mês, considerando publicações, agendamento, cronograma, reunião estratégica e acompanhamento diário. Portanto, 10 clientes apenas de redes sociais poderiam exigir cerca de 310h a 340h mensais por membro, ultrapassando a capacidade de uma pessoa.
+        </p>
+        <p>
+          No caso de clientes com criativos de anúncios, o cenário é ainda mais crítico: 25 a 30 criativos por semana, durante 4 semanas, representam cerca de 100h a 120h por cliente/mês apenas em anúncios. Assim, 10 clientes com este volume seriam inviáveis para um único membro sem redistribuição, automação, redução de escopo ou apoio de outros profissionais.
+        </p>
+        <p>
+          A contratação de um terceiro integrante ajuda a reduzir a sobrecarga geral, mas não torna automaticamente viável uma carteira de 10 clientes por pessoa. Para isso ser possível, seria necessário transformar o modelo operacional: reduzir o volume por cliente, separar funções entre copy/design/agendamento, automatizar etapas repetitivas e classificar os clientes por peso operacional.
+        </p>
+      </div>
+
+      <table style="margin-top: 18px;">
+        <thead>
+          <tr>
+            <th>Tipo de cliente</th>
+            <th>Carga mensal estimada por cliente</th>
+            <th>Quantidade saudável por membro</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Redes sociais</strong></td>
+            <td>aprox. 31h a 34h/mês</td>
+            <td>3 a 4 clientes</td>
+            <td>Considera publicações, agendamento, cronograma, reunião estratégica e acompanhamento diário.</td>
+          </tr>
+          <tr>
+            <td><strong>Anúncios intensivos</strong></td>
+            <td>aprox. 100h a 120h/mês</td>
+            <td>1 cliente</td>
+            <td>Considera 25 a 30 criativos por semana, 4 semanas no mês e 1h por criativo.</td>
+          </tr>
+          <tr>
+            <td><strong>PAVs</strong></td>
+            <td>30min por script + 30min por edição</td>
+            <td>depende da quantidade de PAVs</td>
+            <td>No relatório atual, o script fica com Iris e a edição com André.</td>
+          </tr>
+          <tr>
+            <td><strong>Carteira mista</strong></td>
+            <td>varia conforme entregas contratadas</td>
+            <td>2 a 3 clientes pesados ou 3 a 4 clientes leves</td>
+            <td>Recomendado separar clientes leves, médios e pesados antes de distribuir a carteira.</td>
+          </tr>
+          <tr>
+            <td><strong>Meta de 10 clientes por membro</strong></td>
+            <td>aprox. 310h a 340h/mês se forem clientes de redes sociais; acima de 1.000h/mês se todos tiverem anúncios intensivos</td>
+            <td>não recomendado no modelo atual, mesmo com terceiro integrante</td>
+            <td>Só seria possível com redução de escopo, padronização extrema, automações, divisão entre copy/design/agendamento e apoio operacional.</td>
+          </tr>
+          <tr>
+            <td><strong>Cenário com 3 criativos</strong></td>
+            <td>cada membro teria cerca de 176h/mês de capacidade bruta ou 123h a 141h/mês em capacidade saudável</td>
+            <td>aprox. 3 a 4 clientes leves por membro</td>
+            <td>Com três pessoas, a operação melhora, mas a meta de 10 clientes por membro só seria possível para clientes muito leves ou com escopo bastante reduzido.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>5. Distribuição de carga por atividade</h2>
+          <p class="section-desc">Cálculo de horas por tipo de atividade, com base nas informações operacionais passadas para a análise.</p>
+        </div>
+        <span class="badge purple">Produção mensal</span>
+      </div>
+
+      <div class="callout" style="margin-bottom: 18px;">
+        <strong>Legenda das informações consideradas:</strong>
+        <ul class="list" style="margin-top: 10px;">
+          <li><strong>Publicações de redes sociais:</strong> cada cliente possui de 13 a 15 publicações por mês, com tempo médio de 1h30 por publicação/copy.</li>
+          <li><strong>Agendamento dos posts:</strong> tempo considerado por post, definido inicialmente como 5 minutos e ajustável no topo do relatório.</li>
+          <li><strong>Reunião estratégica de perfil:</strong> todos os clientes de redes sociais possuem 1 reunião mensal de 1h.</li>
+          <li><strong>Acompanhamento diário dos grupos:</strong> todos os clientes de redes sociais exigem acompanhamento diário mínimo de 20 minutos por cliente/dia útil.</li>
+          <li><strong>Cronogramas:</strong> foi considerado 1 cronograma mensal por cliente de redes sociais, com duração média de 2h por cronograma.</li>
+          <li><strong>Criativos de anúncios:</strong> foram considerados de 25 a 30 criativos por semana por cliente, com tempo médio de 1h por criativo. O cálculo é feito conforme o responsável criativo de cada conta e pode ser ajustado no topo do relatório.</li>
+          <li><strong>PAVs:</strong> foram considerados 37 PAVs/mês. Os scripts de PAV são feitos pela Iris, com 30 minutos por script.</li>
+          <li><strong>Edição de vídeos:</strong> foi considerado 30 minutos por vídeo/PAV, com responsabilidade atribuída ao André.</li>
+          <li><strong>Landing pages:</strong> atividade atribuída ao Lucas, com tempo médio de 30 minutos por landing page.</li>
+        </ul>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Atividade</th>
+            <th>Quantidade considerada</th>
+            <th>Tempo unitário</th>
+            <th>Responsável considerado</th>
+            <th>Total mensal</th>
+          </tr>
+        </thead>
+        <tbody id="activityTable"></tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>6. Detalhamento da carteira de redes sociais</h2>
+          <p class="section-desc">Lista de clientes de redes sociais por responsável criativo, usada para calcular publicações, cronogramas, reuniões estratégicas e acompanhamento diário.</p>
+        </div>
+        <span class="badge blue">13 clientes listados</span>
+      </div>
+
+      <div class="two-cols">
+        <div class="callout">
+          <h3>Iris · 8 clientes</h3>
+          <ul class="list">
+            <li>Próprio T</li>
+            <li>Grupo JH Neves</li>
+            <li>AP Imobiliária</li>
+            <li>João Dias</li>
+            <li>Dental Fixe</li>
+            <li>Grupo G4 Remax</li>
+            <li>Hugo Silva</li>
+            <li>CSA</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h3>Lucas · 5 clientes</h3>
+          <ul class="list">
+            <li>Pedro Neto</li>
+            <li>Pratic Pool</li>
+            <li>ERA Benfica</li>
+            <li>André Rosa</li>
+            <li>Adilson</li>
+          </ul>
+        </div>
+      </div>
+
+      <table style="margin-top: 18px;">
+        <thead>
+          <tr>
+            <th>Responsável</th>
+            <th>Cliente</th>
+            <th>Publicações/mês</th>
+            <th>Reunião estratégica</th>
+            <th>Acompanhamento diário</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Iris</strong></td><td>Próprio T</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>Grupo JH Neves</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>AP Imobiliária</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>João Dias</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>Dental Fixe</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>Grupo G4 Remax</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>Hugo Silva</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Iris</strong></td><td>CSA</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Lucas</strong></td><td>Pedro Neto</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Lucas</strong></td><td>Pratic Pool</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Lucas</strong></td><td>ERA Benfica</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Lucas</strong></td><td>André Rosa</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+          <tr><td><strong>Lucas</strong></td><td>Adilson</td><td>13 a 15</td><td>1h/mês</td><td>20min/dia útil</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>7. PAVs considerados no mês</h2>
+          <p class="section-desc">Clientes com PAVs e quantidade mensal informada. O script de PAV foi atribuído à Iris e a edição de vídeo foi atribuída ao André, conforme regra informada.</p>
+        </div>
+        <span class="badge purple" id="pavTotalBadge">37 PAVs/mês</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Quantidade de PAVs/mês</th>
+            <th>Script de PAV</th>
+            <th>Edição de vídeo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Equipa Soares</td><td>4</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>Naiany e Rui</td><td>3</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>C21 Casabela</td><td>4</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>C21 Cardeira e Costa</td><td>8</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>AP Imobiliária</td><td>8</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>CSA</td><td>2</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>ERA Benfica</td><td>2</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>SA Team</td><td>2</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+          <tr><td>Adilson</td><td>4</td><td>Iris · 30min cada</td><td>André · 30min cada</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>8. Premissas usadas no relatório</h2>
+          <p class="section-desc">Essas premissas podem ser ajustadas quando houver confirmação final dos volumes.</p>
+        </div>
+        <span class="badge gray">Base de cálculo</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Premissa utilizada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Jornada diária</td><td>8 horas por pessoa</td></tr>
+          <tr><td>Dias úteis</td><td>22 dias úteis por mês, ajustável no topo do relatório</td></tr>
+          <tr><td>Equipa analisada</td><td>Iris, Lucas e André na edição dos vídeos/PAVs</td></tr>
+          <tr><td>Criativos de redes sociais</td><td>1h30 por publicação/copy</td></tr>
+          <tr><td>Agendamento de posts</td><td>Tempo ajustável no topo do relatório. Valor inicial: 5 minutos por post</td></tr>
+          <tr><td>Reunião estratégica de perfil</td><td>1h por cliente de redes sociais por mês, ajustável no topo do relatório</td></tr>
+          <tr><td>Acompanhamento diário dos grupos</td><td>20 minutos por cliente de redes sociais por dia útil, ajustável no topo do relatório</td></tr>
+          <tr><td>Cronograma</td><td>1 cronograma por cliente de redes sociais, com 2h por cronograma</td></tr>
+          <tr><td>Scripts de PAVs</td><td>30min por PAV, atribuídos à Iris</td></tr>
+          <tr><td>Edição de vídeos</td><td>30min por vídeo/PAV, atribuída ao André</td></tr>
+          <tr><td>Criativos de anúncios</td><td>25 a 30 criativos por semana por cliente, com 1h cada. Os criativos de anúncio acompanham o responsável criativo de cada conta. O cálculo considera os clientes totais mapeados por responsável: Iris 16 clientes e Lucas 16 clientes.</td></tr>
+          <tr><td>Landing page</td><td>30min por landing page, atribuída ao Lucas. Quantidade ajustável no topo</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="footer-note">Relatório operacional preparado para avaliação de capacidade produtiva do setor criativo da 4Improvements.</p>
+  </main>
+
+  <script>
+    const state = {
+      dailyHours: 8,
+      people: {
+        Iris: { socialClients: 8, totalClients: 16, fixedTasks: [] },
+        Lucas: { socialClients: 5, totalClients: 16, fixedTasks: [] }
+      },
+      socialClientsTotal: 13,
+      pavTotal: 37,
+      adsUnassigned: 0,
+      socialTimePerPost: 1.5,
+      cronogramTime: 2,
+      pavScriptTime: 0.5,
+      videoEditTime: 0.5,
+      adsTime: 1,
+      landingTime: 0.5
+    };
+
+    const scenarios = {
+      minimo: {
+        name: "13 publicações por cliente/mês",
+        postsPerClient: 13,
+        irisPosts: 8 * 13,
+        lucasPosts: 5 * 13,
+        totalPosts: 13 * 13,
+        note: "Neste cenário, o setor entra em zona de atenção. A equipa pode suportar o volume total, mas a Iris fica com carga elevada e precisa de acompanhamento para não comprometer ajustes, reuniões, aprovações e retrabalhos."
+      },
+      medio: {
+        name: "14 publicações por cliente/mês",
+        postsPerClient: 14,
+        irisPosts: 8 * 14,
+        lucasPosts: 5 * 14,
+        totalPosts: 13 * 14,
+        note: "Neste cenário, a operação fica próxima do limite seguro. A Iris tende a ultrapassar a capacidade individual se não houver redistribuição ou reserva de margem operacional."
+      },
+      maximo: {
+        name: "15 publicações por cliente/mês",
+        postsPerClient: 15,
+        irisPosts: 8 * 15,
+        lucasPosts: 5 * 15,
+        totalPosts: 13 * 15,
+        note: "Neste cenário, a equipa não suporta com segurança a carteira atual dentro de 8h/dia, principalmente pela sobrecarga da Iris e pela ausência de margem operacional."
+      }
+    };
+
+    function money(n) {
+      return `${Number(n).toFixed(n % 1 === 0 ? 0 : 1)}h`;
+    }
+
+    function pct(n) {
+      return `${Math.round(n)}%`;
+    }
+
+    function getStatus(util) {
+      if (util <= 75) return { label: "Saudável", color: "green", note: "Há margem para ajustes e demandas pontuais." };
+      if (util <= 90) return { label: "Atenção", color: "yellow", note: "A operação suporta, mas com pouca margem." };
+      return { label: "Sobrecarga", color: "red", note: "A operação fica acima do limite seguro." };
+    }
+
+    function calculate() {
+      const scenarioKey = document.getElementById("scenario").value;
+      const scenario = scenarios[scenarioKey];
+      const workdays = Number(document.getElementById("workdays").value || 22);
+      const landingQty = Number(document.getElementById("landingQty").value || 0);
+      const scheduleMinutes = Number(document.getElementById("scheduleMinutes").value || 0);
+      const meetingMinutes = Number(document.getElementById("meetingMinutes").value || 0);
+      const followMinutes = Number(document.getElementById("followMinutes").value || 0);
+      const adsPerClientWeek = Number(document.getElementById("adsPerClientWeek").value || 25);
+      const weeksPerMonth = Number(document.getElementById("weeksPerMonth").value || 4);
+      const scheduleTimePerPost = scheduleMinutes / 60;
+      const meetingTimePerClient = meetingMinutes / 60;
+      const followTimePerClientDay = followMinutes / 60;
+      const capacityPerPerson = workdays * state.dailyHours;
+      const teamCapacity = capacityPerPerson * 3;
+
+      const iris = {
+        posts: scenario.irisPosts,
+        socialHours: scenario.irisPosts * state.socialTimePerPost,
+        schedulingHours: scenario.irisPosts * scheduleTimePerPost,
+        meetingHours: state.people.Iris.socialClients * meetingTimePerClient,
+        followHours: state.people.Iris.socialClients * followTimePerClientDay * workdays,
+        cronogramHours: state.people.Iris.socialClients * state.cronogramTime,
+        adsQty: state.people.Iris.totalClients * adsPerClientWeek * weeksPerMonth,
+        adsHours: state.people.Iris.totalClients * adsPerClientWeek * weeksPerMonth * state.adsTime,
+        pavScriptHours: state.pavTotal * state.pavScriptTime,
+        landingHours: 0
+      };
+      iris.total = iris.socialHours + iris.schedulingHours + iris.meetingHours + iris.followHours + iris.cronogramHours + iris.adsHours + iris.pavScriptHours;
+
+      const lucas = {
+        posts: scenario.lucasPosts,
+        socialHours: scenario.lucasPosts * state.socialTimePerPost,
+        schedulingHours: scenario.lucasPosts * scheduleTimePerPost,
+        meetingHours: state.people.Lucas.socialClients * meetingTimePerClient,
+        followHours: state.people.Lucas.socialClients * followTimePerClientDay * workdays,
+        cronogramHours: state.people.Lucas.socialClients * state.cronogramTime,
+        adsQty: state.people.Lucas.totalClients * adsPerClientWeek * weeksPerMonth,
+        adsHours: state.people.Lucas.totalClients * adsPerClientWeek * weeksPerMonth * state.adsTime,
+        pavScriptHours: 0,
+        landingHours: landingQty * state.landingTime
+      };
+      lucas.total = lucas.socialHours + lucas.schedulingHours + lucas.meetingHours + lucas.followHours + lucas.cronogramHours + lucas.adsHours + lucas.pavScriptHours + lucas.landingHours;
+
+      const andre = {
+        videoEditHours: state.pavTotal * state.videoEditTime
+      };
+      andre.total = andre.videoEditHours;
+
+      const totalDemand = iris.total + lucas.total + andre.total;
+      const teamUtil = (totalDemand / teamCapacity) * 100;
+      const teamStatus = getStatus(teamUtil);
+
+      document.getElementById("teamCapacity").textContent = money(teamCapacity);
+      document.getElementById("teamDemand").textContent = money(totalDemand);
+      document.getElementById("teamUtilization").textContent = pct(teamUtil);
+      document.getElementById("teamStatusText").textContent = teamStatus.label;
+      document.getElementById("teamStatusText").style.color = `var(--${teamStatus.color})`;
+      document.getElementById("teamStatusNote").textContent = teamStatus.note;
+
+      const execClass = teamStatus.color === "green" ? "success" : teamStatus.color === "yellow" ? "warning" : "danger";
+      const exec = document.getElementById("executiveCallout");
+      exec.className = `callout ${execClass}`;
+      exec.innerHTML = `
+        <strong>Conclusão:</strong> ${scenario.note}<br><br>
+        <strong>Leitura principal:</strong> a equipa tem ${money(teamCapacity)} de capacidade mensal total. A demanda estimada neste cenário é de ${money(totalDemand)}, equivalente a <strong>${pct(teamUtil)}</strong> da capacidade mensal. A Iris concentra a maior carga por ter mais clientes de redes sociais, maior volume de agendamentos, reuniões estratégicas, acompanhamento diário e por ser a única responsável pelos scripts de PAVs. A edição dos vídeos/PAVs foi atribuída ao André.
+      `;
+
+      renderPersonBars([
+        { name: "Iris", total: iris.total, capacity: capacityPerPerson, details: `${money(iris.socialHours)} redes sociais · ${money(iris.schedulingHours)} agendamento · ${money(iris.meetingHours)} reuniões · ${money(iris.followHours)} acompanhamento · ${money(iris.cronogramHours)} cronogramas · ${money(iris.adsHours)} anúncios · ${money(iris.pavScriptHours)} scripts PAV` },
+        { name: "Lucas", total: lucas.total, capacity: capacityPerPerson, details: `${money(lucas.socialHours)} redes sociais · ${money(lucas.schedulingHours)} agendamento · ${money(lucas.meetingHours)} reuniões · ${money(lucas.followHours)} acompanhamento · ${money(lucas.cronogramHours)} cronogramas · ${money(lucas.adsHours)} anúncios · ${money(lucas.landingHours)} landing pages` },
+        { name: "André", total: andre.total, capacity: capacityPerPerson, details: `${money(andre.videoEditHours)} edição de vídeos/PAVs` }
+      ]);
+
+      renderActivities({ scenario, iris, lucas, andre, landingQty, totalDemand });
+    }
+
+    function renderPersonBars(rows) {
+      const container = document.getElementById("personBars");
+      container.innerHTML = "";
+      rows.forEach(row => {
+        const util = (row.total / row.capacity) * 100;
+        const status = row.isUnassigned ? { label: "A definir", color: "purple", note: "Carga precisa de responsável." } : getStatus(util);
+        const width = Math.min(util, 120);
+        const div = document.createElement("div");
+        div.className = "person-row";
+        div.innerHTML = `
+          <div class="person-top">
+            <div>
+              <div class="person-name">${row.name}</div>
+              <div class="small">${row.details}</div>
+            </div>
+            <span class="badge ${status.color}">${status.label}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill ${status.color}" style="width:${Math.min(width, 100)}%"></div></div>
+          <div class="bar-meta">
+            <span>${money(row.total)} de ${money(row.capacity)} disponíveis</span>
+            <span>${pct(util)} da capacidade · média de ${money(row.total / Number(document.getElementById("workdays").value || 22))}/dia</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderActivities(data) {
+      const rows = [
+        ["Criativos de redes sociais", `${data.scenario.totalPosts} publicações/copy`, "1h30", "Iris e Lucas", money(data.iris.socialHours + data.lucas.socialHours)],
+        ["Agendamento de posts", `${data.scenario.totalPosts} posts`, `${Number(document.getElementById("scheduleMinutes").value || 0)}min`, "Iris e Lucas", money(data.iris.schedulingHours + data.lucas.schedulingHours)],
+        ["Reunião estratégica de perfil", "13 clientes de redes sociais", `${Number(document.getElementById("meetingMinutes").value || 0)}min`, "Iris e Lucas", money(data.iris.meetingHours + data.lucas.meetingHours)],
+        ["Acompanhamento diário dos grupos", `13 clientes × ${Number(document.getElementById("workdays").value || 22)} dias úteis`, `${Number(document.getElementById("followMinutes").value || 0)}min por cliente/dia`, "Iris e Lucas", money(data.iris.followHours + data.lucas.followHours)],
+        ["Cronograma", "13 cronogramas", "2h", "Iris e Lucas", money(data.iris.cronogramHours + data.lucas.cronogramHours)],
+        ["Criativos de anúncios", `${data.iris.adsQty + data.lucas.adsQty} criativos/mês`, "1h", "Iris e Lucas", money(data.iris.adsHours + data.lucas.adsHours)],
+        ["Scripts de PAVs", `${state.pavTotal} scripts`, "30min", "Iris", money(data.iris.pavScriptHours)],
+        ["Edição de vídeos", `${state.pavTotal} vídeos`, "30min", "André", money(data.andre.videoEditHours)],
+        ["Landing pages", `${data.landingQty} landing page(s)`, "30min", "Lucas", money(data.lucas.landingHours)]
+      ];
+
+      const tbody = document.getElementById("activityTable");
+      tbody.innerHTML = rows.map(row => `
+        <tr>
+          <td><strong>${row[0]}</strong></td>
+          <td>${row[1]}</td>
+          <td>${row[2]}</td>
+          <td>${row[3]}</td>
+          <td><strong>${row[4]}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("scenario").addEventListener("change", calculate);
+    document.getElementById("workdays").addEventListener("input", calculate);
+    document.getElementById("scheduleMinutes").addEventListener("input", calculate);
+    document.getElementById("meetingMinutes").addEventListener("input", calculate);
+    document.getElementById("followMinutes").addEventListener("input", calculate);
+    document.getElementById("adsPerClientWeek").addEventListener("change", calculate);
+    document.getElementById("weeksPerMonth").addEventListener("input", calculate);
+    document.getElementById("landingQty").addEventListener("input", calculate);
+    calculate();
+  </script>
+</body>
+</html>
